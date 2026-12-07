@@ -11,164 +11,241 @@ window.NaukriCaseStudy = (function () {
   /* ---------------- SECTION 1: OVERVIEW & LANDING PAGE ---------------- */
   function renderOverview(state) {
     return `
-      <div class="portfolio-landing-wrap">
-        <!-- Hero Section -->
-        <header class="portfolio-hero">
-          <div class="portfolio-container">
-            <div class="portfolio-badge-row">
-              <span class="port-pill port-pill-blue">Product Management Portfolio Case Study</span>
-              <span class="port-pill port-pill-ghost">Independent Initiative · Unofficial Concept</span>
-              <span class="port-pill port-pill-amber">Status: Proposal Complete · Validation Pending</span>
-            </div>
+      <div class="pm-portal-wrap">
+        <!-- Hero Section (2-Column Editorial Format) -->
+        <header class="pm-hero-section">
+          <div class="pm-portal-container">
+            <div class="pm-hero-grid">
+              <!-- Left Column -->
+              <div>
+                <span class="pm-top-pill">Free PM case study &amp; interactive prototype · Independent Initiative</span>
 
-            <h1 class="portfolio-hero-title">
-              Naukri Application Clarity
-            </h1>
-            <p class="portfolio-hero-headline">
-              From Application Tracking to Application Understanding
-            </p>
-            <p class="portfolio-hero-desc">
-              A research-driven product initiative to improve post-application transparency, candidate trust, and informed job search decisions while preserving Naukri's existing core navigation, design language, and monetization model.
-            </p>
+                <h1 class="pm-hero-h1">
+                  Track every application.
+                  <span class="pm-hero-h1-blue">Understand every stage.</span>
+                </h1>
 
-            <!-- Hero CTAs -->
-            <div class="portfolio-cta-group" style="gap:10px;align-items:center;">
-              <button class="port-btn-primary" data-action="switch-mode" data-mode="casestudy">
-                Explore Case Study →
-              </button>
-              <button class="port-btn-secondary" data-action="switch-mode" data-mode="mobile">
-                📱 Launch Interactive Prototype
-              </button>
-              <a href="./assets/docs/Naukri_Master_PRD_V2.pdf" target="_blank" class="port-btn-ghost" style="display:inline-flex;align-items:center;text-decoration:none;border-color:#3b82f6;color:#60a5fa;">
-                📘 View Master PRD V2.0 (PDF)
-              </a>
-              <a href="./assets/docs/Naukri_Master_PRD_V2.pdf" download="Naukri_Master_PRD_V2.pdf" class="port-btn-ghost" style="display:inline-flex;align-items:center;text-decoration:none;">
-                📥 Download PRD V2.0
-              </a>
-              <a href="./assets/docs/Naukri_Research_Analysis_Workbook.xlsx" download="Naukri_Research_Analysis_Workbook.xlsx" class="port-btn-ghost" style="display:inline-flex;align-items:center;text-decoration:none;">
-                📊 Research Workbook (.xlsx)
-              </a>
-              <a href="./assets/docs/Naukri_Application_Clarity_PRD.pdf" target="_blank" class="port-btn-ghost" style="display:inline-flex;align-items:center;text-decoration:none;color:#94a3b8;font-size:12px;">
-                📜 Baseline PRD V1.0 (PDF)
-              </a>
-            </div>
+                <p class="pm-hero-sub">
+                  Build post-application transparency on Naukri through verified timelines, inactivity context, and mutual interview coordination — without adding friction for recruiters.
+                </p>
 
-            <!-- Evidence-Safe Project Statistics -->
-            <div class="portfolio-stats-grid">
-              <div class="port-stat-card">
-                <div class="port-stat-num">6</div>
-                <div class="port-stat-label">Eligible Candidate Respondents</div>
-                <div class="port-stat-sub">Recent Naukri applicants surveyed (7 total respondents, 1 ineligible)</div>
-              </div>
-              <div class="port-stat-card">
-                <div class="port-stat-num">7</div>
-                <div class="port-stat-label">Reported Recruiter Respondents</div>
-                <div class="port-stat-sub">In-house HR (6) & Hiring Managers (1) across Indian hiring teams</div>
-              </div>
-              <div class="port-stat-card">
-                <div class="port-stat-num">14</div>
-                <div class="port-stat-label">Prioritised Product Features</div>
-                <div class="port-stat-sub">F01–F14 mapped to functional requirements and user stories</div>
-              </div>
-              <div class="port-stat-card">
-                <div class="port-stat-num" style="color:#22c55e;">4</div>
-                <div class="port-stat-label">Core P0 MVP Features</div>
-                <div class="port-stat-sub">Track CTA, Enhanced Timeline, Last Confirmed Update, Inactivity Callout</div>
-              </div>
-            </div>
+                <!-- Author / Specifications Attribution Pill -->
+                <div class="pm-author-pill">
+                  <span class="pm-avatar-circle">JP</span>
+                  <div>
+                    <div class="pm-author-main">
+                      <strong>Built by Jayesh Parihar</strong> · PM Portfolio Case Study
+                    </div>
+                    <div class="pm-author-links">
+                      <a href="./assets/docs/Naukri_Master_PRD_V2.pdf" target="_blank">Master PRD V2.0 (PDF) ↗</a>
+                      <span>·</span>
+                      <a href="./assets/docs/Naukri_Research_Analysis_Workbook.xlsx" download="Naukri_Research_Analysis_Workbook.xlsx">Research Workbook (.xlsx)</a>
+                      <span>·</span>
+                      <a href="./assets/docs/Naukri_Application_Clarity_PRD.pdf" target="_blank">Baseline V1.0 PDF</a>
+                    </div>
+                  </div>
+                </div>
 
-            <!-- Core Product Skills & Metadata Badges -->
-            <div class="portfolio-metadata-section">
-              <span class="port-meta-title">Product Competencies Demonstrated:</span>
-              <div class="port-meta-chips">
-                <span class="port-chip">Product Discovery</span>
-                <span class="port-chip">User Research & Synthesis</span>
-                <span class="port-chip">Product Strategy & North Star Design</span>
-                <span class="port-chip">Feature Prioritisation (P0/P1/P2)</span>
-                <span class="port-chip">Central Business Logic Definition</span>
-                <span class="port-chip">High-Fidelity Interactive Prototyping</span>
-                <span class="port-chip">Experimentation & Rollout Planning</span>
-                <span class="port-chip">Usability Protocol & Research Lab</span>
+                <!-- Primary CTA Row -->
+                <div class="pm-cta-row">
+                  <button class="pm-cta-black" data-action="switch-mode" data-mode="mobile">
+                    Launch Prototype <span>→</span>
+                  </button>
+                  <button class="pm-cta-subtle" data-action="switch-mode" data-mode="casestudy">
+                    Explore Case Study (PRD) →
+                  </button>
+                </div>
+
+                <!-- How It Works Strip -->
+                <div class="pm-how-title">HOW THIS CASE STUDY WORKS:</div>
+                <div class="pm-how-steps">
+                  <span class="pm-step-item"><span class="pm-step-badge">1</span> Review the PRD</span>
+                  <span class="pm-step-arrow">→</span>
+                  <span class="pm-step-item"><span class="pm-step-badge">2</span> Test Mobile &amp; Recruiter Sync</span>
+                  <span class="pm-step-arrow">→</span>
+                  <span class="pm-step-item"><span class="pm-step-badge">3</span> Compare Before vs. After</span>
+                </div>
+                <p class="pm-how-caption">
+                  4 core P0 MVP features plus V2.2 interview rescheduling &amp; dual CAIR confirmation. Backed by 58 passing assertions (1 backend requirement requires production validation).
+                </p>
+              </div>
+
+              <!-- Right Column: Featured Case Study Card -->
+              <div class="pm-featured-card">
+                <div class="pm-fc-header">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span class="pm-fc-eyebrow">FEATURED CASE</span>
+                    <span class="pm-fc-badge">PROTOTYPE V2.2 LIVE</span>
+                  </div>
+                  <span class="pm-fc-time">5–7 min review</span>
+                </div>
+
+                <div class="pm-fc-body">
+                  <div class="pm-fc-icon">N</div>
+                  <div>
+                    <h3 class="pm-fc-title">Naukri Post-Apply &amp; Interview Clarity</h3>
+                    <p class="pm-fc-desc">
+                      Candidates stall at “Application Viewed” with no timeline recency, hiring closure context, or structured interview logistics. Inspect the 4 P0 clarity fixes, versioned rescheduling, and dual CAIR confirmation.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="pm-fc-tags">
+                  <span class="pm-mini-tag">Post-Apply UX</span>
+                  <span class="pm-mini-tag">Inactivity Logic</span>
+                  <span class="pm-mini-tag">CAIR Instrumentation</span>
+                </div>
+
+                <button class="pm-fc-btn" data-action="switch-mode" data-mode="casestudy">
+                  Explore this case study →
+                </button>
               </div>
             </div>
           </div>
         </header>
 
-        <!-- Executive Narrative & Strategic Summary -->
-        <main class="portfolio-container portfolio-landing-body">
-          <!-- 5-7 Minute Hiring Manager Guided Roadmap -->
-          <section class="portfolio-section-card">
-            <div class="port-card-tag">Hiring Manager 5–7 Minute Walkthrough</div>
-            <h2 class="port-card-heading">Executive Summary & Strategic Thesis</h2>
-            
-            <div class="port-thesis-box">
-              <strong>Core Product Thesis:</strong>
-              <p style="margin:6px 0 0;font-size:14.5px;color:#e2e8f0;line-height:1.6;">
-                <em>“Improve the interpretation of existing application information rather than redesigning the recruitment marketplace. Show confirmed progress, explain uncertainty transparently, and support informed candidate next steps without imposing mandatory burdens on recruiters.”</em>
-              </p>
-            </div>
-
-            <div class="port-grid-2col" style="margin-top:20px;">
+        <!-- Explore Deliverables & Case Modules -->
+        <main class="pm-explore-section">
+          <div class="pm-portal-container">
+            <div class="pm-sec-head-row">
               <div>
-                <h4 style="font-size:14px;color:#38bdf8;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">The Unaddressed Problem</h4>
-                <p style="font-size:13.5px;color:#cbd5e1;line-height:1.6;">
-                  Naukri is India's leading recruitment portal, but candidate post-application tracking remains an emotional black hole. Applications stall indefinitely at <em>“Application Viewed”</em> or <em>“Awaiting Recruiter Action”</em> with no recency updates, confusing profile match scores with rejection, and leaving candidates anxious about whether to keep waiting or move on.
-                </p>
+                <div class="pm-sec-eyebrow">EXPLORE DELIVERABLES</div>
+                <h2 class="pm-sec-title">End-to-End PM Architecture</h2>
+                <p class="pm-sec-sub">Review real-world discovery evidence, synced interactive prototypes, side-by-side audits, and executable QA traceability.</p>
               </div>
-              <div>
-                <h4 style="font-size:14px;color:#22c55e;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">The Incremental Solution</h4>
-                <p style="font-size:13.5px;color:#cbd5e1;line-height:1.6;">
-                  Rather than forcing recruiters into tedious manual messaging or creating automated false rejections, this initiative introduces **4 core P0 MVP capabilities**: a direct post-apply tracking CTA, a chronological timeline with plain-language explanations, a verified last-confirmed-update timestamp, and non-punitive inactivity indicators (7d/14d/30d+).
-                </p>
+              <button class="pm-sec-link" data-action="switch-mode" data-mode="casestudy">
+                Explore all 15 PRD sections →
+              </button>
+            </div>
+
+            <div class="pm-notice-bar">
+              <strong>Research &amp; Simulation Notice:</strong> Candidate findings come from 6 eligible survey respondents &amp; 7 recruiters. Interactive CAIR metrics and interview workflows run in a deterministic client simulation (QA15 requires production validation).
+            </div>
+
+            <!-- 3-Column Feature Cards -->
+            <div class="pm-cards-3col">
+              <div class="pm-case-card" data-action="switch-mode" data-mode="casestudy">
+                <div>
+                  <div class="pm-card-meta-row">
+                    <span class="pm-card-cat">DISCOVERY &amp; PRD</span>
+                    <span class="pm-card-pill">15 SECTIONS</span>
+                    <span class="pm-card-time">5–7 min</span>
+                  </div>
+                  <h3>Strategy, Research &amp; V2.0 PRD</h3>
+                  <p>
+                    Problem root-cause thesis, 6-respondent candidate insights, 14 prioritised features (4 P0 MVP), CAIR cohort rules, and rollout plan.
+                  </p>
+                </div>
+                <span class="pm-card-cta">Open Case Study →</span>
+              </div>
+
+              <div class="pm-case-card" data-action="switch-mode" data-mode="mobile">
+                <div>
+                  <div class="pm-card-meta-row">
+                    <span class="pm-card-cat">INTERACTIVE</span>
+                    <span class="pm-card-pill">3 SYNCED MODES</span>
+                    <span class="pm-card-time">10 Scenarios</span>
+                  </div>
+                  <h3>Mobile, Desktop &amp; Recruiter Sync</h3>
+                  <p>
+                    Test candidate tracking, accept or reschedule invites (app-10 / int-02), advance Demo Clock, and trigger live 2-way recruiter status updates.
+                  </p>
+                </div>
+                <span class="pm-card-cta">Launch Prototype →</span>
+              </div>
+
+              <div class="pm-case-card" data-action="switch-mode" data-mode="comparisons">
+                <div>
+                  <div class="pm-card-meta-row">
+                    <span class="pm-card-cat">UX AUDIT</span>
+                    <span class="pm-card-pill">12 SCREENS</span>
+                    <span class="pm-card-time">Annotated</span>
+                  </div>
+                  <h3>Before vs. After Visual Gallery</h3>
+                  <p>
+                    Side-by-side comparisons contrasting audited Naukri candidate &amp; recruiter screens against the proposed V2.2 clarity &amp; interview states.
+                  </p>
+                </div>
+                <span class="pm-card-cta">Inspect Comparisons →</span>
               </div>
             </div>
 
-            <!-- Key Links & Interactive Portals -->
-            <div class="port-nav-cards-grid" style="margin-top:24px;">
-              <div class="port-nav-card" data-action="switch-mode" data-mode="casestudy">
-                <span class="port-nav-icon">📖</span>
-                <div class="port-nav-text">
-                  <strong>Full PRD Case Study (15 Sections)</strong>
-                  <span>Problem statement, target users, acceptance criteria, business impact, and experimentation roadmap.</span>
-                </div>
-                <span class="port-nav-arrow">→</span>
+            <!-- Truthful Research & Scope Metrics Strip -->
+            <div class="pm-stats-4col">
+              <div class="pm-stat-card-light">
+                <div class="pm-stat-num">6</div>
+                <div class="pm-stat-label">Eligible Candidate Respondents</div>
+                <div class="pm-stat-sub">Recent Naukri applicants surveyed (7 total respondents, 1 ineligible)</div>
               </div>
-
-              <div class="port-nav-card" data-action="switch-mode" data-mode="mobile">
-                <span class="port-nav-icon">📱</span>
-                <div class="port-nav-text">
-                  <strong>Interactive Functional Prototype</strong>
-                  <span>10 mobile scenarios, light desktop web tracker, and 2-way live synced recruiter workflow.</span>
-                </div>
-                <span class="port-nav-arrow">→</span>
+              <div class="pm-stat-card-light">
+                <div class="pm-stat-num">7</div>
+                <div class="pm-stat-label">Reported Recruiter Respondents</div>
+                <div class="pm-stat-sub">In-house HR (6) &amp; Hiring Managers (1) across Indian hiring teams</div>
               </div>
-
-              <div class="port-nav-card" data-action="switch-mode" data-mode="comparisons">
-                <span class="port-nav-icon">⚖️</span>
-                <div class="port-nav-text">
-                  <strong>Before vs. After Visual Gallery</strong>
-                  <span>10 side-by-side comparisons highlighting UI enhancements against audited Naukri screens.</span>
-                </div>
-                <span class="port-nav-arrow">→</span>
+              <div class="pm-stat-card-light">
+                <div class="pm-stat-num">14</div>
+                <div class="pm-stat-label">Prioritised Product Features</div>
+                <div class="pm-stat-sub">F01–F14 mapped to functional requirements (4 core P0 MVP)</div>
               </div>
-
-              <div class="port-nav-card" data-action="switch-mode" data-mode="documentation">
-                <span class="port-nav-icon">📑</span>
-                <div class="port-nav-text">
-                  <strong>Product Documentation & QA</strong>
-                  <span>Acceptance criteria traceability, central business rules, regression suite, and limitations.</span>
-                </div>
-                <span class="port-nav-arrow">→</span>
+              <div class="pm-stat-card-light">
+                <div class="pm-stat-num" style="color:#16a34a;">58 / 59</div>
+                <div class="pm-stat-label">Executable QA Assertions</div>
+                <div class="pm-stat-sub">58 passing assertions across 150 checks; QA15 requires prod validation</div>
               </div>
             </div>
-          </section>
 
-          <!-- Status & Evidence Integrity Callout -->
-          <div class="testing-callout callout-info" style="border-left:4px solid #3b82f6;">
-            <strong>Portfolio Ethics & Research Integrity Notice:</strong>
-            <p style="margin:6px 0 0;font-size:12.5px;color:#94a3b8;line-height:1.6;">
-              This portfolio project clearly distinguishes **validated observations** (audited live screenshots, 6 candidate survey records, Play Store reviews) from **proposed solutions, business hypotheses, and architectural assumptions**. Zero synthetic feedback, fake test participants, or fabricated business revenue metrics are presented.
-            </p>
+            <!-- Executive Thesis + Official Docs & Usability Lab Row -->
+            <div class="pm-bottom-2col">
+              <div class="pm-light-card">
+                <span class="pm-card-cat">EXECUTIVE SUMMARY</span>
+                <h3 style="font-size:17px;font-weight:700;color:#0f172a;margin:10px 0 0 0;">Strategic Thesis: Clarity Without Recruiter Burden</h3>
+                <div class="pm-thesis-callout">
+                  <em>“Improve the interpretation of existing application information rather than redesigning the recruitment marketplace. Show confirmed progress, explain uncertainty transparently, and support next steps without imposing mandatory recruiter workload.”</em>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:12.5px;line-height:1.55;color:#475569;">
+                  <div>
+                    <strong style="color:#0f172a;display:block;margin-bottom:4px;">Unaddressed Problem</strong>
+                    Applications stall indefinitely at <em>“Application Viewed”</em> without recency cues, confusing match scores with rejection.
+                  </div>
+                  <div>
+                    <strong style="color:#0f172a;display:block;margin-bottom:4px;">P0 Incremental Fix</strong>
+                    Adds a direct Track CTA, plain-language timeline, last confirmed timestamp, and neutral 7d/14d/30d+ inactivity callouts.
+                  </div>
+                </div>
+              </div>
+
+              <div class="pm-light-card">
+                <span class="pm-card-cat">OFFICIAL ARTIFACTS &amp; LAB</span>
+                <h3 style="font-size:17px;font-weight:700;color:#0f172a;margin:10px 0 12px 0;">Specifications, QA &amp; Usability Testing</h3>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+                  <a href="./assets/docs/Naukri_Master_PRD_V2.pdf" target="_blank" class="pm-doc-btn pm-doc-btn-blue">
+                    📘 View Master PRD V2.0
+                  </a>
+                  <a href="./assets/docs/Naukri_Master_PRD_V2.pdf" download="Naukri_Master_PRD_V2.pdf" class="pm-doc-btn">
+                    📥 Download PRD V2.0
+                  </a>
+                  <a href="./assets/docs/Naukri_Research_Analysis_Workbook.xlsx" download="Naukri_Research_Analysis_Workbook.xlsx" class="pm-doc-btn">
+                    📊 Research Workbook (.xlsx)
+                  </a>
+                  <a href="./assets/docs/Naukri_Application_Clarity_PRD.pdf" target="_blank" class="pm-doc-btn">
+                    📜 Baseline PRD V1.0 (PDF)
+                  </a>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px solid #f1f5f9;">
+                  <button class="pm-doc-btn" data-action="switch-mode" data-mode="documentation">
+                    📑 Engineering &amp; QA Docs →
+                  </button>
+                  <button class="pm-doc-btn" data-action="switch-mode" data-mode="testing">
+                    🧪 Open Usability Lab →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Integrity Notice Footer -->
+            <div class="pm-notice-bar" style="margin-bottom:0;">
+              <strong>Portfolio Ethics &amp; Research Integrity:</strong> This case study separates <strong>validated observations</strong> (audited live screenshots, 6 eligible candidate surveys, Play Store reviews) from <strong>proposed V2.2 concepts, CAIR hypotheses, and architectural assumptions</strong>. No synthetic feedback or fabricated business metrics are presented.
+            </div>
           </div>
         </main>
       </div>

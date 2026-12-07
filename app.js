@@ -530,11 +530,18 @@
     if (!appEl) return;
 
     const unread = state.notifications.filter(n => n.unread).length;
+    const isProtoMode = state.mode === "mobile" || state.mode === "desktop" || state.mode === "recruiter";
     const header = `
+      <div class="pm-update-strip">
+        <span class="pm-update-pill">V2.2 LIVE</span>
+        <span>Interview coordination, mutual rescheduling &amp; CAIR instrumentation added.</span>
+        <button class="pm-update-link" data-action="switch-mode" data-mode="mobile">Open Interactive Prototype ›</button>
+      </div>
+
       <header class="proto-bar">
         <div class="proto-bar-title" data-action="switch-mode" data-mode="overview" title="Go to Portfolio Overview">
-          <span style="font-weight:700;letter-spacing:-0.2px;">Naukri Application Clarity</span>
-          <span class="proto-tag">PM Portfolio Case Study</span>
+          <span class="pm-brand-mark">NC</span>
+          <span>Naukri Application Clarity</span>
         </div>
 
         <nav class="proto-tabs" aria-label="Portfolio Sections">
@@ -544,7 +551,7 @@
           <button class="proto-tab ${state.mode === 'casestudy' ? 'active' : ''}" data-action="switch-mode" data-mode="casestudy">
             Case Study (PRD)
           </button>
-          <button class="proto-tab ${(state.mode === 'mobile' || state.mode === 'desktop' || state.mode === 'recruiter') ? 'active' : ''}" data-action="switch-mode" data-mode="mobile">
+          <button class="proto-tab ${isProtoMode ? 'active' : ''}" data-action="switch-mode" data-mode="mobile">
             Interactive Prototype
             ${unread > 0 ? `<span class="notif-dot-count">${unread}</span>` : ""}
           </button>
@@ -554,31 +561,34 @@
           <button class="proto-tab ${state.mode === 'documentation' || state.mode === 'rationale' ? 'active' : ''}" data-action="switch-mode" data-mode="documentation">
             Product Documentation
           </button>
-          <button class="proto-tab ${state.mode === 'testing' ? 'active' : ''}" style="margin-left:6px;border-color:#334155;color:#94a3b8;" data-action="switch-mode" data-mode="testing">
+          <button class="proto-tab ${state.mode === 'testing' ? 'active' : ''}" data-action="switch-mode" data-mode="testing">
             🧪 Usability Lab
           </button>
         </nav>
 
         <div style="display:flex;align-items:center;gap:8px;">
-          ${(state.mode === 'mobile' || state.mode === 'desktop' || state.mode === 'recruiter') ? `
-            <div style="display:flex;gap:4px;background:#18181b;padding:2px 4px;border-radius:6px;border:1px solid #27272a;">
-              <button class="proto-tab ${state.mode === 'mobile' ? 'active' : ''}" style="padding:4px 8px;font-size:11.5px;" data-action="switch-mode" data-mode="mobile">Mobile (Dark)</button>
-              <button class="proto-tab ${state.mode === 'desktop' ? 'active' : ''}" style="padding:4px 8px;font-size:11.5px;" data-action="switch-mode" data-mode="desktop">Desktop</button>
-              <button class="proto-tab ${state.mode === 'recruiter' ? 'active' : ''}" style="padding:4px 8px;font-size:11.5px;" data-action="switch-mode" data-mode="recruiter">Recruiter</button>
-            </div>
-          ` : ""}
-          <!-- Deterministic Demo Clock Simulator (FR23, FR25) -->
-          <div style="display:flex;align-items:center;gap:4px;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:2px 8px;font-size:11px;color:#94a3b8;">
-            <span style="color:#38bdf8;font-weight:700;">⏱ Demo Clock:</span>
-            <span style="color:#f8fafc;font-family:monospace;font-size:11px;">${window.NaukriInterviewDomain ? window.NaukriInterviewDomain.DemoClock.format() : 'Current'}</span>
-            <button class="proto-tab" style="padding:2px 6px;font-size:10px;background:#1e293b;border-color:#475569;" data-action="advance-clock-hours" data-hours="2" title="Advance clock by 2 hours">+2h</button>
-            <button class="proto-tab" style="padding:2px 6px;font-size:10px;background:#1e293b;border-color:#475569;" data-action="advance-clock-days" data-days="1" title="Advance clock by 1 day">+1d</button>
-            <button class="proto-tab" style="padding:2px 6px;font-size:10px;background:#1e293b;border-color:#475569;" data-action="advance-clock-days" data-days="7" title="Advance clock by 7 days">+7d</button>
-            <button class="proto-tab" style="padding:2px 6px;font-size:10px;color:#f87171;background:#1e293b;border-color:#475569;" data-action="reset-clock" title="Reset clock to current wall time">Reset</button>
-          </div>
           <button class="proto-reset" data-action="reset-demo">Reset Demo</button>
         </div>
       </header>
+
+      ${isProtoMode ? `
+        <div class="pm-proto-subbar">
+          <div class="pm-mode-switcher">
+            <button class="pm-mode-btn ${state.mode === 'mobile' ? 'active' : ''}" data-action="switch-mode" data-mode="mobile">Mobile (Dark)</button>
+            <button class="pm-mode-btn ${state.mode === 'desktop' ? 'active' : ''}" data-action="switch-mode" data-mode="desktop">Desktop</button>
+            <button class="pm-mode-btn ${state.mode === 'recruiter' ? 'active' : ''}" data-action="switch-mode" data-mode="recruiter">Recruiter</button>
+          </div>
+          <!-- Deterministic Demo Clock Simulator (FR23, FR25) -->
+          <div class="pm-clock-bar">
+            <span style="color:#2563eb;font-weight:700;">⏱ Demo Clock:</span>
+            <span style="color:#0f172a;font-family:monospace;font-size:11px;font-weight:600;">${window.NaukriInterviewDomain ? window.NaukriInterviewDomain.DemoClock.format() : 'Current'}</span>
+            <button class="pm-clock-btn" data-action="advance-clock-hours" data-hours="2" title="Advance clock by 2 hours">+2h</button>
+            <button class="pm-clock-btn" data-action="advance-clock-days" data-days="1" title="Advance clock by 1 day">+1d</button>
+            <button class="pm-clock-btn" data-action="advance-clock-days" data-days="7" title="Advance clock by 7 days">+7d</button>
+            <button class="pm-clock-btn" style="color:#dc2626;" data-action="reset-clock" title="Reset clock to current wall time">Reset</button>
+          </div>
+        </div>
+      ` : ""}
     `;
 
     let body = "";
